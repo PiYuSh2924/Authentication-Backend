@@ -7,8 +7,6 @@ export const authMiddleware = (req, res, next) => {
         // const authHeader = req.headers["authorization"];
         const authHeader = req.get("authorization");
         
-        console.log("Auth header:", authHeader);
-        
         // Check if authorization header exists
         if (!authHeader) {
             return res.status(401).json({
@@ -28,7 +26,6 @@ export const authMiddleware = (req, res, next) => {
 
         // Verify token
         const decodedToken = jwt.verify(token, process.env.JWT_SECRET_KEY);
-        console.log('Decoded token:', decodedToken);
 
         // Check if decoded token has required fields
         if (!decodedToken || !decodedToken.userId) {

@@ -27,6 +27,7 @@ const UserSchema = new mongoose.Schema({
     timestamps: true,      // automatically adds createdAt and updatedAt fields to the documents    
     toJSON: {             // Transform function that modifies the document before converting to JSON
         transform: function(doc, ret) {
+            delete ret.password; // never expose the password hash
             delete ret.role;
             return ret;
         }

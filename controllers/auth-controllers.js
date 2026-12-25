@@ -46,7 +46,7 @@ export const registerUser = async (req, res) => {
     } catch (error) {
         console.log("Error: ", error)
         return res.status(500).json({
-            success: true,
+            success: false,
             message: "Something went wrong! Please try again."
         })
     }
@@ -94,7 +94,7 @@ export const loginUser = async (req, res) => {
     } catch (error) {
         console.log("Error: ", error)
         return res.status(500).json({
-            success: true,
+            success: false,
             message: "Something went wrong! Please try again."
         })
     }
